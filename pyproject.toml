@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pep639-migrate"
+version = "0.1.0"
+description = "Move pyproject.toml license metadata to PEP 639 SPDX expressions, across many projects at once"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["tomlkit>=0.12", "packaging>=24.2"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Build Tools",
+]
+
+[project.scripts]
+pep639-migrate = "pep639_migrate:main"
+
+[project.urls]
+Homepage = "https://github.com/scottvr/pep639-migrate"
+
+[tool.setuptools]
+py-modules = ["pep639_migrate"]
