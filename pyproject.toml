@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pep639-migrate"
-version = "0.1.0"
+version = "0.2.0"
 description = "Move pyproject.toml license metadata to PEP 639 SPDX expressions, across many projects at once"
 readme = "README.md"
 license = "MIT"

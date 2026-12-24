@@ -44,9 +44,9 @@ out=$($PY "$HERE/pep639_migrate.py" . 2>/dev/null)
 check "GPL family needs a decision" 'echo "$out" | grep -q "c.*-only\" or \"-or-later\" is a decision"'
 check "nothing declared is reported" 'echo "$out" | grep -q "d.*declares no license"'
 check "already migrated" 'echo "$out" | grep -q "e.*already PEP 639"'
-$PY "$HERE/pep639_migrate.py" . --map GPL-3.0=GPL-3.0-or-later --apply >/dev/null 2>&1
+$PY "$HERE/pep639_migrate.py" . --map GPL-3.0=GPL-3.0-or-later --map 'License :: OSI Approved :: BSD License=BSD-3-Clause' --apply --yes >/dev/null 2>&1
 check "setuptools: text + classifier" 'grep -q "^license = \"MIT\"" a/pyproject.toml && ! grep -q "License ::" a/pyproject.toml && grep -q "setuptools>=77.0" a/pyproject.toml'
-check "BSD family settled by LICENSE wording" 'grep -q "license = \"BSD-3-Clause\"" b/pyproject.toml && ! grep -q classifiers b/pyproject.toml && grep -q "hatchling>=1.27" b/pyproject.toml'
+check "BSD family settled by --map" 'grep -q "license = \"BSD-3-Clause\"" b/pyproject.toml && ! grep -q classifiers b/pyproject.toml && grep -q "hatchling>=1.27" b/pyproject.toml'
 check "{file} -> license-files" 'grep -q "license = \"GPL-3.0-or-later\"" c/pyproject.toml && grep -q "license-files = \[\"COPYING.txt\"\]" c/pyproject.toml'
 check "CRLF line endings kept" '[ "$(tr -cd "\r" < f/pyproject.toml | wc -c | tr -d " ")" = "$(wc -l < f/pyproject.toml | tr -d " ")" ] && ! grep -q "License ::" f/pyproject.toml'
 check "uncommitted changes: left alone" 'grep -q "text = \"MIT\"" g/pyproject.toml'
