@@ -302,6 +302,8 @@ def check_license_path(proj, name):
 def declared(value, maps, what):
     """A license string or {text = ...} value -> SPDX expression."""
     value = value.strip()
+    if not value:
+        raise Stop(f'{what} is empty: edit by hand')
     sid = spdx(maps.get(value, value))
     if sid and not deprecated_in(sid):
         return sid
@@ -366,6 +368,8 @@ def choose(proj, project, classifiers, maps, unlicensed, notes):
     lic = project.get('license')
     if lic is not None and not isinstance(lic, (str, dict)):
         raise Stop('license is neither a string nor a table')
+    if isinstance(lic, dict) and set(lic) not in ({'text'}, {'file'}):
+        raise Stop('the license table must have exactly one key, text or file: edit by hand')
     fname = lic.get('file') if isinstance(lic, dict) else None
     if fname is not None:
         check_license_path(proj, fname)

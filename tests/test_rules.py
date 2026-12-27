@@ -114,6 +114,20 @@ class Declarations(Case):
         self.gives('Apache-2.0', 'license = {text = "Apache 2"}', maps={'Apache 2': 'Apache-2.0'})
         self.stops('whole license text (reads as MIT)', f'license = {{text = """{MIT}"""}}')
 
+    def test_malformed_declarations(self):
+        for table in ('{text = "MIT", file = "LICENSE"}', '{}', '{name = "MIT"}'):
+            self.stops('exactly one key', f'license = {table}', {'LICENSE': MIT})
+        for empty in ('""', '{text = " "}'):
+            self.stops('is empty', f'license = {empty}', {'LICENSE': MIT})
+
+    def test_license_expression_spec_examples(self):
+        for good in ('MIT AND (Apache-2.0 OR BSD-2-Clause)', 'LicenseRef-Special-License OR CC0-1.0 OR Unlicense',
+                     'GPL-3.0-only WITH Classpath-Exception-2.0 OR BSD-3-Clause'):
+            self.assertTrue(m.spdx(good))
+        for bad in ('Use-it-after-midnight', 'Apache-2.0 OR 2-BSD-Clause', 'LicenseRef-License with spaces',
+                    'LicenseRef-License_with_underscores'):
+            self.assertIsNone(m.spdx(bad))
+
     def test_deprecated_ids(self):
         self.stops('deprecated', 'license = {text = "GPL-3.0"}')
         self.gives('GPL-3.0-only', 'license = {text = "GPL-3.0"}', maps={'GPL-3.0': 'GPL-3.0-only'})

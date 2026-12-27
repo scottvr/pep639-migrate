@@ -57,6 +57,10 @@ setuptools' [migration guide](https://setuptools.pypa.io/en/latest/userguide/lic
 - **Several classifiers** are never combined for you: the PEP says their relationship is ambiguous.
 - **"Informing the user and requiring unambiguous, affirmative user action"** is the report, then
   the question `--apply` asks. `--yes` answers it in advance.
+- **One license for every file you publish:** the
+  [`license` key](https://packaging.python.org/en/latest/specifications/pyproject-toml/#license) must
+  hold for every sdist and wheel built from the project. The tool cannot see that. If your wheels
+  bundle code under another license, set `license` by hand.
 - **Deprecated SPDX IDs** such as `GPL-3.0` are never written.
 
 ## Use
